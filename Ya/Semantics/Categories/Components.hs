@@ -282,11 +282,18 @@ instance
    `identity` (Label `compose` T'I'II `identity` (f `compose` This))))
   `These` supertype (f `compose` That))
 
-instance Component (AR) (T'I'II (AR) Unit `L` F'T'I'TT (T'II'I (P)) (T'I'II (S) Unit) `T` (Void `P` Void)) (F'T'I'TT (T'II'I P) (T'I'II (S) Unit)) where
- component = rewrap `identity` \(T'I'II f) -> boundtype ((T'I'II (This Unit)) `These` supertype f)
+instance
+ ( Component (AR) (T'I'II (AR) (Void) `L` t `T` (Void)) t
+ , Component (AR) (T'I'II (AR) (Unit) `L` tt `T` (Void)) tt
+ ) => Component (AR) (T'I'II (AR) Unit `L` (tt `T'TT'I` F'T'I'TT (T'II'I P) t) `T` (Void `P` Void)) (tt `T'TT'I` F'T'I'TT (T'II'I P) t) where
+ component = rewrap
+  `identity` (component @(AR) @(T'I'II (AR) (Unit) `L` tt `T` (Void)) @tt `compose` subtype `compose` subtype `compose` subtype `compose` boundtype @(AR) @(F'T'I'TT (T'II'I (P)) t _)
+  `compose` (component @(AR) @(T'I'II (AR) (Void) `L` t `T` (Void)) @t (Label (T'I'II initial)) `These`) `compose` supertype `compose` supertype)
 
-instance Component (AR) (T'I'II (AR) Unit `L` (T'I'II (S) Unit `T'TT'I` F'T'I'TT (T'II'I P) (T'I'II (S) Unit)) `T` (Void `P` Void)) (T'I'II (S) Unit `T'TT'I` F'T'I'TT (T'II'I P) (T'I'II (S) Unit)) where
- component (Label (T'I'II f)) = T'TT'I `compose` T'I'II `compose` That `identity` boundtype ((T'I'II `compose` This `identity` Unit) `These` supertype f)
+instance
+ Component (AR) (T'I'II (AR) Void `L` t `T` (Void)) t =>
+ Component (AR) (T'I'II (AR) Unit `L` F'T'I'TT (T'II'I P) t `T` (Void `P` Void)) (F'T'I'TT (T'II'I P) t) where
+ component = rewrap `compose` rewrap `identity` \f -> T'TT'I `compose` T'II'I `identity` (component @(AR) @(T'I'II (AR) Void `L` t `T` (Void)) @t (Label (T'I'II initial)) `These` f Unit)
 
 instance
  Component (AR) (T'I'II (AR) Void `L` t `T` (Void)) t =>
