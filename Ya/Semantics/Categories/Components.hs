@@ -258,9 +258,17 @@ instance
  component = rewrap `compose` rewrap `identity` \f x -> T'I'II (These x (f Unit))
 
 instance
- Component (AR) (T'I'II (AR) Void `L` t `T` (Void)) t =>
- Component (AR) (T'I'II (AR) Unit `L` F'T'I'TT (T'II'I P) t `T` (Void `P` Void)) (F'T'I'TT (T'II'I P) t) where
- component = rewrap `compose` rewrap `identity` \f -> T'TT'I `compose` T'II'I `identity` (component @(AR) @(T'I'II (AR) Void `L` t `T` (Void)) @t (Label (T'I'II initial)) `These` f Unit)
+ Component (AR) (t `L` (t `S'T'I'TT'I` tt) `T` (Void)) (t `S'T'I'TT'I` tt) where
+ component = rewrap `identity` This
+
+instance
+ Component (AR) (tt `L` (t `S'T'I'TT'I` tt) `T` (Void)) (t `S'T'I'TT'I` tt) where
+ component = rewrap `identity` That
+
+instance
+ Component (AR) (ttt `L` t `T` (Void)) t =>
+ Component (AR) (ttt `L` (t `S'T'I'TT'I` tt) `T` (Void)) (t `S'T'I'TT'I` tt) where
+ component = rewrap `identity` (This `compose` component @(AR) @(ttt `L` t `T` (Void)) @t `compose` subtype)
 
 instance
  Component (AR) (T'I'II (AR) (i `S` Unit) `L` F'T'I'TT (T'II'I P) (T'I'II (S) Unit) `T` (Void `P` Void)) (F'T'I'TT (T'II'I P) (T'I'II (S) Unit)) =>
