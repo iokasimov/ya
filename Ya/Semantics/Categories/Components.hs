@@ -298,6 +298,46 @@ instance
  component = rewrap `identity` (This `compose` subtype `compose` This `compose` subtype `compose` This `compose` subtype `compose` This `compose` subtype `compose` That)
 
 instance
+ Component (AR) ((t `P'T'I'TT'I` tt) `L` t `T` (Void)) t where
+ component = this `compose` supertype `compose` supertype
+
+instance
+ Component (AR) ((t `P'T'I'TT'I` tt) `L` tt `T` (Void)) tt where
+ component = that `compose` supertype `compose` supertype
+
+instance
+ Component (AR) ((t `P'T'I'TT'I` tt `P'T'I'TT'I` ttt) `L` t `T` (Void)) t where
+ component = this `compose` supertype `compose` this `compose` supertype `compose` supertype
+
+instance
+ Component (AR) ((t `P'T'I'TT'I` tt `P'T'I'TT'I` ttt) `L` tt `T` (Void)) tt where
+ component = that `compose` supertype `compose` this `compose` supertype `compose` supertype
+
+instance
+ Component (AR) ((t `P'T'I'TT'I` tt `P'T'I'TT'I` ttt `P'T'I'TT'I` tttt) `L` t `T` (Void)) t where
+ component = this `compose` supertype `compose` this `compose` supertype `compose` this `compose` supertype `compose` supertype
+
+instance
+ Component (AR) ((t `P'T'I'TT'I` tt `P'T'I'TT'I` ttt `P'T'I'TT'I` tttt) `L` tt `T` (Void)) tt where
+ component = that `compose` supertype `compose` this `compose` supertype `compose` this `compose` supertype `compose` supertype
+
+instance
+ Component (AR) ((t `P'T'I'TT'I` tt `P'T'I'TT'I` ttt `P'T'I'TT'I` tttt `P'T'I'TT'I` ttttt) `L` t `T` (Void)) t where
+ component = this `compose` supertype `compose` this `compose` supertype `compose` this `compose` supertype `compose` this `compose` supertype `compose` supertype
+
+instance
+ Component (AR) ((t `P'T'I'TT'I` tt `P'T'I'TT'I` ttt `P'T'I'TT'I` tttt `P'T'I'TT'I` ttttt) `L` tt `T` (Void)) tt where
+ component = that `compose` supertype `compose` this `compose` supertype `compose` this `compose` supertype `compose` this `compose` supertype `compose` supertype
+
+instance
+ Component (AR) ((t `P'T'I'TT'I` tt `P'T'I'TT'I` ttt `P'T'I'TT'I` tttt `P'T'I'TT'I` ttttt `P'T'I'TT'I` tttttt) `L` t `T` (Void)) t where
+ component = this `compose` supertype `compose` this `compose` supertype `compose` this `compose` supertype `compose` this `compose` supertype `compose` this `compose` supertype `compose` supertype
+
+instance
+ Component (AR) ((t `P'T'I'TT'I` tt `P'T'I'TT'I` ttt `P'T'I'TT'I` tttt `P'T'I'TT'I` ttttt `P'T'I'TT'I` tttttt) `L` tt `T` (Void)) tt where
+ component = that `compose` supertype `compose` this `compose` supertype `compose` this `compose` supertype `compose` this `compose` supertype `compose` this `compose` supertype `compose` supertype
+
+instance
  Component (AR) (T'I'II (AR) (i `S` Unit) `L` F'T'I'TT (T'II'I P) (T'I'II (S) Unit) `T` (Void `P` Void)) (F'T'I'TT (T'II'I P) (T'I'II (S) Unit)) =>
  Component (AR) (T'I'II (AR) (i `S` Unit) `L` ((T'I'II (S) Unit) `T'TT'I` F'T'I'TT (T'II'I P) (T'I'II (S) Unit)) `T` (Void `P` Void)) ((T'I'II (S) Unit) `T'TT'I` F'T'I'TT (T'II'I P) (T'I'II (S) Unit)) where
  component = T'TT'I `compose` T'I'II `compose` That
