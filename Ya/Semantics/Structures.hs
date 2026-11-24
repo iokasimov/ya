@@ -397,6 +397,12 @@ type P = Product
 type P_ = Product
 type P__ = Product
 
+this :: forall i ii . i `P` ii -> i
+this (These x _) = x
+
+that :: forall ii i . i `P` ii -> ii
+that (These _ x) = x
+
 type P'T'I'TT'I = T'TT'I'TTT'I (P)
 
 data Sum i ii = This i | That ii

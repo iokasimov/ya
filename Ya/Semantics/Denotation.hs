@@ -89,12 +89,6 @@ wrapped :: forall target a o .
  target a o -> target (Supertype a) (Supertype o)
 wrapped f = supertype `compose` f `compose` subtype
 
-this :: forall i ii . i `P` ii -> i
-this (These x _) = x
-
-that :: forall ii i . i `P` ii -> ii
-that (These _ x) = x
-
 class
  ( forall e . Covariant Endo Semi x target (T'I'II target e)
  , forall e . Contravariant Endo Semi x target (T'II'I target e)
