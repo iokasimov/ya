@@ -266,9 +266,36 @@ instance
  component = rewrap `identity` That
 
 instance
- Component (AR) (ttt `L` t `T` (Void)) t =>
- Component (AR) (ttt `L` (t `S'T'I'TT'I` tt) `T` (Void)) (t `S'T'I'TT'I` tt) where
- component = rewrap `identity` (This `compose` component @(AR) @(ttt `L` t `T` (Void)) @t `compose` subtype)
+ Component (AR) (t `L` (t `S'T'I'TT'I` tt `S'T'I'TT'I` ttt) `T` (Void)) (t `S'T'I'TT'I` tt `S'T'I'TT'I` ttt) where
+ component = rewrap `identity` (This `compose` subtype `compose` This)
+
+instance
+ Component (AR) (tt `L` (t `S'T'I'TT'I` tt `S'T'I'TT'I` ttt) `T` (Void)) (t `S'T'I'TT'I` tt `S'T'I'TT'I` ttt) where
+ component = rewrap `identity` (This `compose` subtype `compose` That)
+
+instance
+ Component (AR) (t `L` (t `S'T'I'TT'I` tt `S'T'I'TT'I` ttt `S'T'I'TT'I` tttt) `T` (Void)) (t `S'T'I'TT'I` tt `S'T'I'TT'I` ttt `S'T'I'TT'I` tttt) where
+ component = rewrap `identity` (This `compose` subtype `compose` This `compose` subtype `compose` This)
+
+instance
+ Component (AR) (tt `L` (t `S'T'I'TT'I` tt `S'T'I'TT'I` ttt `S'T'I'TT'I` tttt) `T` (Void)) (t `S'T'I'TT'I` tt `S'T'I'TT'I` ttt `S'T'I'TT'I` tttt) where
+ component = rewrap `identity` (This `compose` subtype `compose` This `compose` subtype `compose` That)
+
+instance
+ Component (AR) (t `L` (t `S'T'I'TT'I` tt `S'T'I'TT'I` ttt `S'T'I'TT'I` tttt `S'T'I'TT'I` ttttt) `T` (Void)) (t `S'T'I'TT'I` tt `S'T'I'TT'I` ttt `S'T'I'TT'I` tttt `S'T'I'TT'I` ttttt) where
+ component = rewrap `identity` (This `compose` subtype `compose` This `compose` subtype `compose` This `compose` subtype `compose` This)
+
+instance
+ Component (AR) (tt `L` (t `S'T'I'TT'I` tt `S'T'I'TT'I` ttt `S'T'I'TT'I` tttt `S'T'I'TT'I` ttttt) `T` (Void)) (t `S'T'I'TT'I` tt `S'T'I'TT'I` ttt `S'T'I'TT'I` tttt `S'T'I'TT'I` ttttt) where
+ component = rewrap `identity` (This `compose` subtype `compose` This `compose` subtype `compose` This `compose` subtype `compose` That)
+
+instance
+ Component (AR) (t `L` (t `S'T'I'TT'I` tt `S'T'I'TT'I` ttt `S'T'I'TT'I` tttt `S'T'I'TT'I` ttttt `S'T'I'TT'I` tttttt) `T` (Void)) (t `S'T'I'TT'I` tt `S'T'I'TT'I` ttt `S'T'I'TT'I` tttt `S'T'I'TT'I` ttttt `S'T'I'TT'I` tttttt) where
+ component = rewrap `identity` (This `compose` subtype `compose` This `compose` subtype `compose` This `compose` subtype `compose` This `compose` subtype `compose` This)
+
+instance
+ Component (AR) (tt `L` (t `S'T'I'TT'I` tt `S'T'I'TT'I` ttt `S'T'I'TT'I` tttt `S'T'I'TT'I` ttttt `S'T'I'TT'I` tttttt) `T` (Void)) (t `S'T'I'TT'I` tt `S'T'I'TT'I` ttt `S'T'I'TT'I` tttt `S'T'I'TT'I` ttttt `S'T'I'TT'I` tttttt) where
+ component = rewrap `identity` (This `compose` subtype `compose` This `compose` subtype `compose` This `compose` subtype `compose` This `compose` subtype `compose` That)
 
 instance
  Component (AR) (T'I'II (AR) (i `S` Unit) `L` F'T'I'TT (T'II'I P) (T'I'II (S) Unit) `T` (Void `P` Void)) (F'T'I'TT (T'II'I P) (T'I'II (S) Unit)) =>
