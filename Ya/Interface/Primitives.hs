@@ -8,17 +8,23 @@ type Other = T'I'
 
 type Arrow = (AR)
 
+type Function = (AR)
+
 type Given = T'I'II (AR)
 
 type Taken = T'II'I (AR)
 
-type Attribute = T'I'TT'II'T'II'I (AR) P
+type Attribute = T'I'TT'II'T'II'I (AR) (P)
 
-type Scope = T'I'TT'II'T'II'I (AR) P
+type Scope = Attribute
 
 type Reach = T'I'II Scope
 
 type Budge = T'II'I Scope
+
+type Transition = T'I'TT'II'I (AR) (P)
+
+type Event = Transition
 
 type Boolean = T'I'II (S) Unit Unit
 
@@ -48,4 +54,6 @@ type List = Maybe `T'TT'I` Construction Maybe
 
 type Tree = Construction List
 
-type Match = T'II'I Arrow Boolean
+type Match = Taken Boolean
+
+type Predicate = Match
